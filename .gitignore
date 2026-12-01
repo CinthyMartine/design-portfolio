@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editores
+.vscode/
+.idea/
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Dependencias (por si más adelante usas npm)
+node_modules/
+
+# Variables de entorno (nunca se suben)
+.env
+.env.*
+
+# Archivos de diseño pesados o de trabajo
+*.psd
+*.ai
+*.indd
