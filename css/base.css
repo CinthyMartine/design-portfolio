@@ -329,3 +329,24 @@ p {
     justify-content: center;
   }
 }
+
+/* ===== Navegación por secciones ===== */
+.vista {
+  display: none;
+  min-height: 80vh; /* evita que el footer salte hacia arriba en secciones cortas */
+}
+
+.vista.activa {
+  display: block;
+}
+
+/* Deja espacio para la navbar flotante (el inicio ya trae el suyo) */
+.vista.seccion {
+  padding-top: 140px;
+}
+
+/* Enlace activo de la navbar */
+.nav-links a.activo {
+  color: var(--color-primario);
+  font-weight: 600;
+}
