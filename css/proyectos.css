@@ -1,0 +1,259 @@
+/* ===== Proyectos ===== */
+.proyectos-encabezado p {
+  margin-top: 0.75rem;
+  max-width: 560px;
+}
+
+.proyectos-grupo {
+  margin-top: 3.5rem;
+}
+
+.proyectos-grupo .etiqueta {
+  margin-bottom: 1rem;
+}
+
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tarjeta de proyecto */
+.proyecto {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.proyecto:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+}
+
+.proyecto figure {
+  margin: 0;
+}
+
+/* En la tarjeta solo se ve la primera imagen y sin descripción */
+.proyecto figure:not(:first-child),
+.proyecto figcaption {
+  display: none;
+}
+
+.proyecto figure img,
+.proyecto figure video {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background-color: var(--color-primario-suave);
+}
+
+.proyecto-info {
+  padding: 1.25rem;
+}
+
+.proyecto-info h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.proyecto-info p {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+/* Grupo con un solo proyecto: imagen a la izquierda y texto a la derecha */
+.proyecto:only-child {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+}
+
+.proyecto:only-child figure img,
+.proyecto:only-child figure video {
+  height: 360px;
+}
+
+.proyecto:only-child .proyecto-info {
+  padding: 2rem;
+}
+
+.proyecto:only-child .proyecto-info h4 {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .proyecto:only-child {
+    display: block;
+  }
+
+  .proyecto:only-child figure img,
+  .proyecto:only-child figure video {
+    height: 240px;
+  }
+
+  .proyecto:only-child .proyecto-info {
+    padding: 1.25rem;
+  }
+
+  .proyecto:only-child .proyecto-info h4 {
+    font-size: 1.125rem;
+  }
+}
+
+/* Botón (o enlace) que cubre toda la tarjeta */
+.proyecto-abrir {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.proyecto-abrir::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio-md);
+}
+
+.proyecto-abrir:focus-visible::after {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+/* Ícono de reproducir (tarjeta de YouTube) */
+.proyecto-video figure {
+  position: relative;
+}
+
+.proyecto-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-primario);
+  box-shadow: var(--sombra-media);
+}
+
+.proyecto-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #fff;
+}
+
+/* ===== Galería (ventana sobre la pantalla) ===== */
+.galeria {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: rgba(21, 18, 43, 0.92);
+}
+
+.galeria[hidden],
+.galeria [hidden] {
+  display: none;
+}
+
+body.galeria-abierta {
+  overflow: hidden;
+}
+
+.galeria-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(90vw, 1000px);
+}
+
+.galeria-media img,
+.galeria-media video {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+}
+
+.galeria-descripcion {
+  margin-top: 1rem;
+  max-width: 640px;
+  text-align: center;
+  color: #fff;
+}
+
+.galeria-contador {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.galeria-flecha,
+.galeria-cerrar {
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.galeria-flecha:hover,
+.galeria-cerrar:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.galeria-flecha:focus-visible,
+.galeria-cerrar:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.galeria-flecha {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  font-size: 2rem;
+}
+
+.galeria-cerrar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+}
+
+/* Celular: las flechas pasan debajo de la imagen */
+@media (max-width: 640px) {
+  .galeria {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+
+  .galeria-contenido {
+    width: 100%;
+  }
+
+  .galeria-flecha {
+    order: 1;
+  }
+}
