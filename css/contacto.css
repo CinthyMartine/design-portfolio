@@ -1,0 +1,91 @@
+/* ===== Contacto ===== */
+.contacto-tarjeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem;
+  border-radius: var(--radio-lg);
+}
+
+.contacto-texto p {
+  margin-top: 1rem;
+  max-width: 420px;
+}
+
+.contacto-texto .btn {
+  margin-top: 2rem;
+}
+
+/* Filas de contacto */
+.contacto-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.contacto-lista li:last-child .contacto-fila {
+  border-bottom: 0;
+}
+
+.contacto-dato {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.contacto-icono {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-oscuro);
+}
+
+.contacto-etiqueta {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+
+.contacto-valor {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.contacto-flecha {
+  flex-shrink: 0;
+  color: var(--color-texto-suave);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.contacto-fila:hover .contacto-valor,
+.contacto-fila:focus-visible .contacto-valor {
+  color: var(--color-primario);
+}
+
+.contacto-fila:hover .contacto-flecha,
+.contacto-fila:focus-visible .contacto-flecha {
+  color: var(--color-primario);
+  transform: translate(2px, -2px);
+}
+
+/* Celular */
+@media (max-width: 640px) {
+  .contacto-tarjeta {
+    padding: 2rem 1.5rem;
+  }
+}

@@ -21,7 +21,7 @@
     --color-oscuro: #15122b;
 
   /* Degradado (como el banner del e-commerce) */
-    --degradado: linear-gradient(135deg, #8b6cf0 0%, #c58bе8 55%, #f2a0c8 100%);
+    --degradado: linear-gradient(135deg, #8b6cf0 0%, #c58be8 55%, #f2a0c8 100%);
 
   /* Tipografías */
     --fuente-titulos: "Plus Jakarta Sans", system-ui, sans-serif;
