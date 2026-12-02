@@ -7,13 +7,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/inicio.css">
     <title>Portfolio</title>
 </head>
 <body>
 <header>
     <nav class="navbar">
         <div class="navbar-inner">
-            <a href="#inicio" class="nav-logo">Cinthya</a>
+            <a href="#inicio" class="nav-logo">Portafolio</a>
             <ul class="nav-links">
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -24,9 +25,43 @@
     </nav>
 </header>
 
+<main>
+  <section id="inicio" class="inicio">
+    <div class="contenedor inicio-grid">
+
+      <div class="inicio-texto">
+        <span class="etiqueta">Hola, soy</span>
+        <h1>Cinthya <span class="destacado">Martínez</span></h1>
+        <p class="inicio-rol">Diseñadora gráfica e industrial</p>
+        <p class="inicio-descripcion">
+          Identidad de marca, catálogos, e-commerce y video, con conocimientos de programación y diseño web.
+        </p>
+        <div class="inicio-botones">
+          <a href="#proyectos" class="btn btn-primario">Ver mis trabajos</a>
+          <a href="#contacto" class="btn btn-contorno">Contáctame</a>
+        </div>
+      </div>
+
+      <div class="inicio-imagen">
+        <div class="inicio-forma"></div>
+        <img src="multimedia/foto-perfil.png" alt="Cinthya Martínez" class="inicio-foto">
+        <div class="inicio-tarjeta">
+          <span class="inicio-tarjeta-icono">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+            </svg>
+          </span>
+          <span>Diseño gráfico<br>y desarrollo web</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
 <footer class="footer">
   <div class="contenedor footer-inner">
-    <a href="#inicio" class="footer-logo">Cinthya</a>
+    <a href="#inicio" class="footer-logo">Portafolio</a>
 
     <nav class="footer-nav" aria-label="Navegación del pie de página">
       <a href="#inicio">Inicio</a>
