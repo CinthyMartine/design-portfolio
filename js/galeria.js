@@ -5,7 +5,7 @@ const textoContador = galeria.querySelector('.galeria-contador');
 const botonCerrar = galeria.querySelector('.galeria-cerrar');
 const botonAnterior = galeria.querySelector('.galeria-anterior');
 const botonSiguiente = galeria.querySelector('.galeria-siguiente');
-console.log('galeria.js cargado');
+
 
 let figuras = [];
 let indice = 0;
